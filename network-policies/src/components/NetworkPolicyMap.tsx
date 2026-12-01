@@ -18,8 +18,9 @@ import {
   Node,
   Position,
   ReactFlow,
+  useOptionsStore,
   useReactFlow,
-  useStore,
+  useViewportStore,
 } from '@xyflow/react';
 import { ReactNode, useMemo } from 'react';
 import {
@@ -384,8 +385,9 @@ function GraphControlButton({
 }
 
 function GraphControls() {
-  const minZoomReached = useStore(store => store.transform[2] <= store.minZoom);
-  const maxZoomReached = useStore(store => store.transform[2] >= store.maxZoom);
+  const zoom = useViewportStore(store => store.transform[2]);
+  const minZoomReached = useOptionsStore(store => zoom <= store.minZoom);
+  const maxZoomReached = useOptionsStore(store => zoom >= store.maxZoom);
   const { zoomIn, zoomOut, fitView, zoomTo } = useReactFlow();
 
   return (
@@ -403,7 +405,7 @@ function GraphControls() {
           <Icon icon="mdi:minus" />
         </GraphControlButton>
       </ButtonGroup>
-      <GraphControlButton title="Fit to screen" onClick={() => fitView({ padding: 0.15 })}>
+      <GraphControlButton title="Fit to screen" onClick={() => fitView({ padding: '6.5%' })}>
         <Icon icon="mdi:fit-to-screen" />
       </GraphControlButton>
       <GraphControlButton title="Zoom to 100%" onClick={() => zoomTo(1)}>
@@ -579,9 +581,9 @@ export default function NetworkPolicyMap({ policy }: NetworkPolicyMapProps) {
         <ReactFlow
           nodes={nodes}
           edges={edges}
-          colorMode={theme.palette.mode}
+          forceColorMode={theme.palette.mode}
           fitView
-          fitViewOptions={{ padding: 0.15, maxZoom: 1 }}
+          fitViewOptions={{ padding: '6.5%', maxZoom: 1 }}
           minZoom={0.2}
           maxZoom={1.5}
           nodesConnectable={false}
