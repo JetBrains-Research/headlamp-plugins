@@ -27,5 +27,8 @@ start plugin:
 image plugin tag='dev':
     docker build --build-arg PLUGIN={{ plugin }} --tag headlamp-plugin-{{ plugin }}:{{ tag }} .
 
+create name:
+    npx --yes --package node@22 --package @kinvolk/headlamp-plugin@^0.14.0 -- headlamp-plugin create {{ name }}
+
 clean:
     find . \( -name dist -o -name node_modules \) -type d -prune -exec rm -r {} +

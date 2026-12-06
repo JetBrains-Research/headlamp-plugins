@@ -45,7 +45,7 @@ Changes to `.github/`, `scripts/`, or the `Dockerfile` run them for all plugins.
 ## Adding a plugin
 
 ```sh
-npx --yes @kinvolk/headlamp-plugin create $NAME
+just create $NAME
 ```
 
 Then set `"name": "@jetbrains/$NAME"`, keep the version at `0.1.0`,
