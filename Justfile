@@ -9,13 +9,16 @@ plugins:
     @for pkg in */package.json; do if grep -q '@kinvolk/headlamp-plugin' "$pkg"; then dirname "$pkg"; fi; done
 
 install plugin='':
-    for dir in {{ if plugin == '' { '$(just plugins)' } else { plugin } }}; do (cd "$dir" && npm ci --no-audit --no-fund); done
+    for dir in {{ if plugin == '' { '$(just plugins)' } else { plugin } }}; do \
+      for pkg in "$dir" $(node scripts/shared-packages.mjs "$dir"); do (cd "$pkg" && npm ci --no-audit --no-fund); done; \
+    done
 
 check plugin='':
     for dir in {{ if plugin == '' { '$(just plugins)' } else { plugin } }}; do \
       echo "==> $dir"; \
       node scripts/release-info.mjs "$dir" >/dev/null; \
       (cd "$dir" && npm run build && npm run tsc && npm run lint && npm run format -- --check && npm run test --if-present); \
+      for pkg in $(node scripts/shared-packages.mjs "$dir"); do (cd "$pkg" && npm run tsc && npm run lint && npm run format -- --check); done; \
     done
 
 start plugin:

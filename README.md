@@ -24,7 +24,7 @@ see [Using an image](docs/releases.md#using-an-image).
 ## Layout
 
 Each top-level directory is a standalone plugin with its own `package.json`, `package-lock.json`, version and release.
-There is no shared root package.
+There is no shared root package. Code shared between plugins lives in [`packages/`](#shared-packages).
 
 ## Development
 
@@ -49,7 +49,23 @@ npx --yes @kinvolk/headlamp-plugin create $NAME
 
 Then set `"name": "@jetbrains/$NAME"`, keep the version at `0.1.0`,
 and make sure `package.json` has the `package` script (`headlamp-plugin package`).
-Add a row to the table above, and add the directory to the `npm` entry in `.github/dependabot.yaml`.
+Add a row to the table above, and add the directory to the `npm` entry in `.github/dependabot.yaml`
+(same for a new shared package).
+
+## Shared packages
+
+Code used by more than one plugin lives in `packages/<name>`, e.g. `nvidia-gpu-core` for the GPU plugins.
+The layout follows the upstream [`ai-assistant`][ai-assistant] plugin's `packages/`, lifted to the repository root:
+
+- A plugin depends on it as `"@jetbrains/<name>": "file:../packages/<name>"`, and the plugin build bundles its sources.
+  Packages are never built or released on their own. A change ships with the next release of each plugin that uses it.
+- `exports` points `types` at a hand-written declaration (`src/api.d.ts`) and `default` at the sources.
+  Plugins type-check against the declaration only, so they never pick up the package's own `node_modules`,
+  whose second copy of `@kinvolk/headlamp-plugin` would clash with theirs.
+- The package's `tsconfig.json` doesn't use `extends`: Vite reads it while building a plugin,
+  where the package's own dependencies aren't installed.
+- `just install <plugin>` and `just check <plugin>` include the plugin's packages, and so does CI.
+  A change under `packages/` checks every plugin.
 
 ## Releases
 
@@ -67,4 +83,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities as described in [
 
 See [LICENSE](LICENSE).
 
+[ai-assistant]: https://github.com/headlamp-k8s/plugins/tree/main/ai-assistant
 [releases]: https://github.com/JetBrains-Research/headlamp-plugins/releases

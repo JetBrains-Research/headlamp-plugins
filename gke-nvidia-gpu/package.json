@@ -1,9 +1,9 @@
 {
   "name": "@jetbrains/gke-nvidia-gpu",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "isManagedByHeadlampPlugin": true,
-  "description": "Headlamp plugin for NVIDIA GPU monitoring",
+  "description": "Headlamp plugin for NVIDIA GPU monitoring on Google Kubernetes Engine (GKE)",
   "scripts": {
     "start": "headlamp-plugin start",
     "build": "headlamp-plugin build",
@@ -19,7 +19,9 @@
     "kubernetes",
     "kubernetes-ui",
     "nvidia",
-    "gpu"
+    "gpu",
+    "gcp",
+    "gke"
   ],
   "prettier": "@headlamp-k8s/eslint-config/prettier-config",
   "eslintConfig": {
@@ -27,6 +29,9 @@
       "@headlamp-k8s",
       "prettier"
     ]
+  },
+  "dependencies": {
+    "@jetbrains/nvidia-gpu-core": "file:../packages/nvidia-gpu-core"
   },
   "devDependencies": {
     "@kinvolk/headlamp-plugin": "^0.14.0"

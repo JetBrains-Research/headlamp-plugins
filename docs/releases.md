@@ -24,8 +24,9 @@ Each plugin is versioned and released on its own. A release produces:
 
 The workflow refuses to run from other branches and refuses versions that
 already have a tag. Release notes list the commits that touched the plugin
-directory since its previous tag. Versions with a prerelease suffix
-(`0.2.0-alpha`) are marked as prereleases.
+directory or its [shared packages](../README.md#shared-packages) since its
+previous tag. Versions with a prerelease suffix (`0.2.0-alpha`) are marked
+as prereleases.
 
 ## Failures
 

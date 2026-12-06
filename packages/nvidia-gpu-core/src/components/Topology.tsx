@@ -9,6 +9,7 @@ import { Box, Paper, Stack, Tooltip, Typography } from '@mui/material';
 import { alpha, useTheme } from '@mui/material/styles';
 import { useMemo } from 'react';
 import { buildGpuNodes, GpuNode, gpuTotals, shortTopology, utilisation } from '../gpu';
+import { GpuProvider } from '../types';
 
 const NO_TOPOLOGY = '__none__';
 
@@ -132,12 +133,15 @@ function StatCard({
  * GPU topology dashboard: a block/subblock grid of GPU nodes plus
  * a summary of consumed vs available GPUs across the cluster.
  */
-export default function GpuTopology() {
+export default function GpuTopology({ provider }: { provider: GpuProvider }) {
   const theme = useTheme();
   const [nodes] = K8s.ResourceClasses.Node.useList();
   const [pods] = K8s.ResourceClasses.Pod.useList();
 
-  const gpuNodes = useMemo(() => (nodes && pods ? buildGpuNodes(nodes, pods) : []), [nodes, pods]);
+  const gpuNodes = useMemo(
+    () => (nodes && pods ? buildGpuNodes(nodes, pods, provider) : []),
+    [nodes, pods, provider]
+  );
   const groups = useMemo(() => groupByTopology(gpuNodes), [gpuNodes]);
 
   if (!nodes || !pods) {
@@ -163,7 +167,9 @@ export default function GpuTopology() {
           {groups.map(({ block, subblocks }) => (
             <Box key={block}>
               <Typography variant="overline" sx={{ color: 'text.secondary' }}>
-                {block === NO_TOPOLOGY ? 'No topology block' : `Block ${shortTopology(block)}`}
+                {block === NO_TOPOLOGY
+                  ? `No topology ${provider.block.name}`
+                  : `${provider.block.name} ${shortTopology(block)}`}
               </Typography>
               <Stack spacing={1} sx={{ mt: 0.5 }}>
                 {subblocks.map(({ subblock, nodes: subblockNodes }) => (

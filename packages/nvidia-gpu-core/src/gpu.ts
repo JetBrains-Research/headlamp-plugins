@@ -1,24 +1,10 @@
 import { KubeObject } from '@kinvolk/headlamp-plugin/lib/K8s/KubeObject';
 import Node, { KubeNode } from '@kinvolk/headlamp-plugin/lib/K8s/node';
 import Pod, { KubePod } from '@kinvolk/headlamp-plugin/lib/K8s/pod';
+import { GpuProvider } from './types';
 
 /** Extended resource exposed by the NVIDIA device plugin. */
 export const GPU_RESOURCE = 'nvidia.com/gpu';
-
-/**
- * GKE GPU node labels.
- *
- * Nodes that share a `block` sit in the same NVLink/network domain;
- * nodes that also share a `subblock` are even closer.
- * We group the topology view by these.
- *
- * `gke-accelerator` carries the accelerator type (e.g. `nvidia-h200-141gb`);
- * `gke-gpu-driver-version` carries the installed NVIDIA driver version.
- */
-export const BLOCK_LABEL = 'cloud.google.com/gce-topology-block';
-export const SUBBLOCK_LABEL = 'cloud.google.com/gce-topology-subblock';
-export const ACCELERATOR_LABEL = 'cloud.google.com/gke-accelerator';
-export const DRIVER_VERSION_LABEL = 'cloud.google.com/gke-gpu-driver-version';
 
 function toInt(value: unknown): number {
   const parsed = parseInt(String(value ?? ''), 10);
@@ -36,28 +22,8 @@ export function nodeAllocatableGpus(node: KubeNode): number {
 }
 
 /** Read a node label, returning null when it is absent. */
-function nodeLabel(node: KubeNode, key: string): string | null {
+export function nodeLabel(node: KubeNode, key: string): string | null {
   return node.metadata.labels?.[key] ?? null;
-}
-
-/** GKE topology block this node belongs to (null when unlabeled). */
-export function nodeGpuBlock(node: KubeNode): string | null {
-  return nodeLabel(node, BLOCK_LABEL);
-}
-
-/** GKE topology subblock this node belongs to (null when unlabeled). */
-export function nodeGpuSubBlock(node: KubeNode): string | null {
-  return nodeLabel(node, SUBBLOCK_LABEL);
-}
-
-/** Accelerator type reported by GKE (e.g. `nvidia-h200-141gb`), or null. */
-export function nodeGpuAccelerator(node: KubeNode): string | null {
-  return nodeLabel(node, ACCELERATOR_LABEL);
-}
-
-/** Installed NVIDIA driver version reported by GKE, or null. */
-export function nodeGpuDriverVersion(node: KubeNode): string | null {
-  return nodeLabel(node, DRIVER_VERSION_LABEL);
 }
 
 export function podGpuRequest(pod: KubePod): number {
@@ -105,7 +71,7 @@ export interface GpuNode {
  * Build GPU accounting for every node that exposes `nvidia.com/gpu`,
  * combining node-allocatable counts with pod GPU requests.
  */
-export function buildGpuNodes(nodes: Node[], pods: Pod[]): GpuNode[] {
+export function buildGpuNodes(nodes: Node[], pods: Pod[], provider: GpuProvider): GpuNode[] {
   const allocatedByNode = allocatedGpusByNode(pods);
   const gpuNodes: GpuNode[] = [];
   for (const node of nodes) {
@@ -117,8 +83,8 @@ export function buildGpuNodes(nodes: Node[], pods: Pod[]): GpuNode[] {
     gpuNodes.push({
       node,
       name,
-      block: nodeGpuBlock(node),
-      subblock: nodeGpuSubBlock(node),
+      block: nodeLabel(node, provider.block.label),
+      subblock: nodeLabel(node, provider.subblock.label),
       allocatable,
       allocated,
       free: Math.max(allocatable - allocated, 0),
@@ -157,7 +123,7 @@ export function utilisation(node: { allocated: number; allocatable: number }): n
 }
 
 /**
- * Short, human-friendly topology id. GKE block/subblock labels are long opaque
+ * Short, human-friendly topology id. Block/subblock labels are long opaque
  * strings, so the dashboards only ever show the leading six characters
  * (e.g., a block starting with "bfdac5").
  */

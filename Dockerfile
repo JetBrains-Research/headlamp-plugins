@@ -4,6 +4,7 @@ FROM --platform=$BUILDPLATFORM node:22-alpine AS build
 ARG PLUGIN
 RUN test -n "$PLUGIN" || { echo "PLUGIN build argument is required" >&2; exit 1; }
 WORKDIR /src/${PLUGIN}
+COPY packages/ /src/packages/
 COPY ${PLUGIN}/package.json ${PLUGIN}/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY ${PLUGIN}/ ./

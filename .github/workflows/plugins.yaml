@@ -42,7 +42,7 @@ jobs:
             selected=$(all_plugins)
           else
             changed=$(git diff --name-only "$BASE" HEAD)
-            if grep -qE '^(\.github/|scripts/|Dockerfile$|\.dockerignore$)' <<<"$changed"; then
+            if grep -qE '^(\.github/|scripts/|packages/|Dockerfile$|\.dockerignore$)' <<<"$changed"; then
               echo "Shared files changed, checking all plugins."
               selected=$(all_plugins)
             else
@@ -91,6 +91,13 @@ jobs:
       - run: npm run lint
       - run: npm run format -- --check
       - run: npm run test --if-present
+
+      - name: Check shared packages
+        working-directory: .
+        run: |
+          for dir in $(node scripts/shared-packages.mjs "$PLUGIN"); do
+            (cd "$dir" && npm ci && npm run tsc && npm run lint && npm run format -- --check)
+          done
 
       - name: Package
         run: npm run package -- . "$RUNNER_TEMP/package"

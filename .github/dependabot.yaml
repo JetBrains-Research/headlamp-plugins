@@ -23,6 +23,7 @@ updates:
       - /cloud-shell
       - /gke-nvidia-gpu
       - /network-policies
+      - /packages/nvidia-gpu-core
       - /themes
     schedule:
       interval: monthly

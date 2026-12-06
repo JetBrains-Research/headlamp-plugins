@@ -86,7 +86,7 @@ jobs:
           {
             echo "## Changes"
             echo
-            git log --no-merges --format='- %s (%h)' ${previous:+"$previous..HEAD"} -- "$PLUGIN"
+            git log --no-merges --format='- %s (%h)' ${previous:+"$previous..HEAD"} -- "$PLUGIN" $(node scripts/shared-packages.mjs "$PLUGIN")
             echo
             echo "## Artifacts"
             echo
