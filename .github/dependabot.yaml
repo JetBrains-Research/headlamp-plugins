@@ -21,6 +21,7 @@ updates:
     directories:
       - /applications
       - /cloud-shell
+      - /cmk-nvidia-gpu
       - /gke-nvidia-gpu
       - /network-policies
       - /packages/nvidia-gpu-core

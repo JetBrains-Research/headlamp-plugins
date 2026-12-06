@@ -6,13 +6,14 @@
 
 ## Plugins
 
-| Plugin                                 | Description                                                                         |
-| -------------------------------------- | ----------------------------------------------------------------------------------- |
-| [applications](./applications)         | Applications view that groups Kubernetes resources by the recommended labels.      |
-| [cloud-shell](./cloud-shell)           | Opens an interactive shell session in the cluster.                                  |
-| [gke-nvidia-gpu](./gke-nvidia-gpu)     | NVIDIA GPU overview and topology for GKE nodes.                                     |
-| [network-policies](./network-policies) | Visualizes `NetworkPolicy` resources.                                               |
-| [themes](./themes)                     | JetBrains themes for Headlamp.                                                      |
+| Plugin                                 | Description                                                                   |
+| -------------------------------------- | ----------------------------------------------------------------------------- |
+| [applications](./applications)         | Applications view that groups Kubernetes resources by the recommended labels. |
+| [cloud-shell](./cloud-shell)           | Opens an interactive shell session in the cluster.                            |
+| [cmk-nvidia-gpu](./cmk-nvidia-gpu)     | NVIDIA GPU overview and topology for CMK nodes.                               |
+| [gke-nvidia-gpu](./gke-nvidia-gpu)     | NVIDIA GPU overview and topology for GKE nodes.                               |
+| [network-policies](./network-policies) | Visualizes `NetworkPolicy` resources.                                         |
+| [themes](./themes)                     | JetBrains themes for Headlamp.                                                |
 
 ## Installing
 
