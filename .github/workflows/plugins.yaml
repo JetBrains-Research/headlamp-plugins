@@ -42,7 +42,7 @@ jobs:
             selected=$(all_plugins)
           else
             changed=$(git diff --name-only "$BASE" HEAD)
-            if grep -qE '^(\.github/|scripts/|packages/|Dockerfile$|\.dockerignore$)' <<<"$changed"; then
+            if grep -qE '^(\.github/|scripts/|packages/|Dockerfile$|\.dockerignore$|\.nvmrc$)' <<<"$changed"; then
               echo "Shared files changed, checking all plugins."
               selected=$(all_plugins)
             else
@@ -77,7 +77,7 @@ jobs:
 
       - uses: actions/setup-node@v7.2.0
         with:
-          node-version: '22'
+          node-version-file: .nvmrc
           cache: npm
           cache-dependency-path: ${{ matrix.plugin }}/package-lock.json
 

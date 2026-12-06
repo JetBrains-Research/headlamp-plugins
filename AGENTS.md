@@ -8,7 +8,9 @@ Notes for AI coding agents working in this repository.
   with its own `package-lock.json`, version and release. There is no root package.
 - Shared code lives in `packages/<name>`. Plugins bundle it from source, and it's never released on its own.
   Read [Shared packages](README.md#shared-packages) before changing one.
-- Use Node.js 22, the same as CI and the `Dockerfile`.
+- Use the Node.js version in `.nvmrc` (run `nvm use`), the same one CI reads.
+  The `Dockerfile` (`node:22-alpine`) and `just create` (`node@22`) pin it separately.
+  When updating the Node version, update all 3 together.
 
 ## Commands
 

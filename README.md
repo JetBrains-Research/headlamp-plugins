@@ -40,7 +40,7 @@ just image themes   # build the container image locally
 
 Omit the plugin name for `install` and `check` to run against every plugin.
 Pull requests run the checks only for plugins they change.
-Changes to `.github/`, `scripts/`, or the `Dockerfile` run them for all plugins.
+Changes to `.github/`, `scripts/`, `packages/`, `.nvmrc` or the `Dockerfile` run them for all plugins.
 
 ## Adding a plugin
 
