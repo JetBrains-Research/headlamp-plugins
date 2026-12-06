@@ -40,10 +40,11 @@ Existing plugins:
 
 - Sidebar entries and routes: `applications/src/index.tsx`
 - App bar actions and plugin settings: `cloud-shell/src/index.tsx`
-- Sections on resource detail pages: `network-policies/src/index.tsx` (graph with `@xyflow/react`)
+- Sections on resource detail pages: `network-policies/src/index.tsx` (graphs with `@xyflow/react`)
 - Table columns and overview charts: `packages/nvidia-gpu-core/src/index.tsx`
 - Themes: `themes/src/index.tsx`
-- Code shared between plugins: `packages/nvidia-gpu-core`, used by `cmk-nvidia-gpu` and `gke-nvidia-gpu`
+- Code shared between plugins: `packages/nvidia-gpu-core`, used by `cmk-nvidia-gpu` and `gke-nvidia-gpu`,
+  and `packages/graph-core` used by `network-policies`
 
 Upstream examples, available after `just install <plugin>`:
 

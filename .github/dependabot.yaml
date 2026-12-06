@@ -24,6 +24,7 @@ updates:
       - /cmk-nvidia-gpu
       - /gke-nvidia-gpu
       - /network-policies
+      - /packages/graph-core
       - /packages/nvidia-gpu-core
       - /themes
     schedule:

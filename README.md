@@ -55,7 +55,8 @@ Add a row to the table above, and add the directory to the `npm` entry in `.gith
 
 ## Shared packages
 
-Code used by more than one plugin lives in `packages/<name>`, e.g. `nvidia-gpu-core` for the GPU plugins.
+Code used by more than one plugin lives in `packages/<name>`, e.g. `nvidia-gpu-core` for the GPU plugins
+and `graph-core` for the graphs in `network-policies`.
 The layout follows the upstream [`ai-assistant`][ai-assistant] plugin's `packages/`, lifted to the repository root:
 
 - A plugin depends on it as `"@jetbrains/<name>": "file:../packages/<name>"`, and the plugin build bundles its sources.
@@ -65,6 +66,10 @@ The layout follows the upstream [`ai-assistant`][ai-assistant] plugin's `package
   whose second copy of `@kinvolk/headlamp-plugin` would clash with theirs.
 - The package's `tsconfig.json` doesn't use `extends`: Vite reads it while building a plugin,
   where the package's own dependencies aren't installed.
+- For the same reason, a package can import only what Headlamp provides to plugins at runtime:
+  React, MUI, `react-router-dom`, `@iconify/react` and `@kinvolk/headlamp-plugin/lib/...`.
+  Other libraries, such as `@xyflow/react`, stay dependencies of the plugins, and the package takes callbacks instead.
+  `api.d.ts` follows the same rule, plus the global `React` and `JSX` types.
 - `just install <plugin>` and `just check <plugin>` include the plugin's packages, and so does CI.
   A change under `packages/` checks every plugin.
 
