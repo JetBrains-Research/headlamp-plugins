@@ -29,6 +29,7 @@ In a plugin directory:
 - `npm run lint` and `npm run lint-fix`
 - `npm run format` (add `-- --check` to only check)
 - `npm run package`: build the release tarball
+- `npm test`: unit tests with Vitest, in plugins that define it
 
 Shared packages have only `tsc`, `lint`, `lint-fix` and `format`.
 
@@ -41,10 +42,12 @@ Existing plugins:
 - Sidebar entries and routes: `applications/src/index.tsx`
 - App bar actions and plugin settings: `cloud-shell/src/index.tsx`
 - Sections on resource detail pages: `network-policies/src/index.tsx` (graphs with `@xyflow/react`)
+- Reading resources of any kind through API discovery: `pod-disruption-budgets/src/controllers.ts`
+- Unit tests: `pod-disruption-budgets/src/tree.test.ts`
 - Table columns and overview charts: `packages/nvidia-gpu-core/src/index.tsx`
 - Themes: `themes/src/index.tsx`
 - Code shared between plugins: `packages/nvidia-gpu-core`, used by `cmk-nvidia-gpu` and `gke-nvidia-gpu`,
-  and `packages/graph-core` used by `network-policies`
+  and `packages/graph-core`, used by `network-policies` and `pod-disruption-budgets`
 
 Upstream examples, available after `just install <plugin>`:
 

@@ -26,6 +26,7 @@ updates:
       - /network-policies
       - /packages/graph-core
       - /packages/nvidia-gpu-core
+      - /pod-disruption-budgets
       - /themes
     schedule:
       interval: monthly
